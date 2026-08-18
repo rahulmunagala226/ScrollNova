@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f4f6fb;
+  --color-foreground: #0f172a;
+
+  --color-glass: rgba(255, 255, 255, 0.75);
+  --color-glass-border: rgba(99, 102, 241, 0.15);
+
+  --color-accent-blue: #6366f1;
+  --color-accent-purple: #7c3aed;
+  --color-accent-cyan: #0891b2;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: #f4f6fb;
+  --foreground: #0f172a;
+  color-scheme: light;
+
+  /* Typography color system */
+  --text-primary:   #0f172a;   /* slate-900 — headings, values */
+  --text-secondary: #475569;   /* slate-600 — body, descriptions */
+  --text-muted:     #94a3b8;   /* slate-400 — labels, captions */
+  --text-accent:    #4f46e5;   /* indigo-600 — accent highlights */
+  --text-accent-cyan: #0e7490; /* cyan-700 — secondary accent */
+  --text-success:   #059669;   /* emerald-600 */
+  --text-warning:   #d97706;   /* amber-600 */
+  --text-danger:    #dc2626;   /* red-600 */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Classes — Light Mode */
+.bg-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 4px 24px -4px rgba(99, 102, 241, 0.1), 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.bg-glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 0.75rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.06);
+}
+
+.bg-glass-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(99, 102, 241, 0.2);
+}
+
+/* Soft Glows */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.18);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.18);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(8, 145, 178, 0.18);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 12px rgba(124, 58, 237, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef0f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.45);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Light-mode text utility classes ── */
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted     { color: var(--text-muted); }
+.text-accent    { color: var(--text-accent); }
+.text-accent-cyan { color: var(--text-accent-cyan); }
+.text-success   { color: var(--text-success); }
+.text-warning   { color: var(--text-warning); }
+.text-danger    { color: var(--text-danger); }
+
+/* ── Heading presets ── */
+h1, .h1 { color: var(--text-primary); font-weight: 800; letter-spacing: -0.025em; }
+h2, .h2 { color: var(--text-primary); font-weight: 700; }
+h3, .h3 { color: var(--text-primary); font-weight: 700; }
+p       { color: var(--text-secondary); }
+label   { color: var(--text-secondary); font-weight: 500; }
+
